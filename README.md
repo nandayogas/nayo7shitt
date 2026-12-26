@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=nayo7shitt&fontSize=56&fontColor=ffffff&animation=fadeIn" alt="nayo7shitt header" />
+</p>
+
+<p align="center">
+  <a href="https://readme-typing-svg.demolab.com">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1000&center=true&vCenter=true&width=700&lines=Kode+lengkap%2C+bukan+kerangka+kosong;Bisa+di-build+apa+adanya;Diverifikasi+sebelum+diklaim+selesai" alt="typing animation" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen.svg" alt="License: MIT" /></a>
+  <a href="https://github.com/nandayogas/nayo7shitt/actions/workflows/validate-skill.yml"><img src="https://github.com/nandayogas/nayo7shitt/actions/workflows/validate-skill.yml/badge.svg" alt="validate-skill" /></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-skill-8A2BE2" alt="Claude Code skill" />
+</p>
+
 # nayo7shitt
 
 Kumpulan konfigurasi agent dan skill **elite-coding** untuk Claude Code.
@@ -70,3 +86,21 @@ atau phishing terhadap akun orang lain, spam, dan flood.
 
 Silakan dipakai dan diubah untuk proyekmu sendiri. Tambahkan lisensi sebelum
 dibagikan secara publik.
+
+---
+
+## Lisensi
+
+Proyek ini dirilis di bawah lisensi **MIT**. Lihat file [LICENSE](LICENSE) untuk teksnya lengkap.
+
+Artinya, kamu bebas memakai, menyalin, mengubah, dan membagikan repo ini, termasuk untuk proyek komersial, asalkan notice hak cipta dan teks lisensinya tetap disertakan.
+
+## Otomatisasi
+
+Setiap push dan pull request menjalankan workflow `validate-skill`. Workflow ini memeriksa:
+
+- `AGENTS.md` dan `SKILL.md` ada di tempatnya.
+- Frontmatter `SKILL.md` benar (`name: elite-coding` dan ada `description`).
+- Semua modul yang disebut di `SKILL.md` benar-benar ada, jadi tidak ada referensi yang putus.
+
+Badge di atas berubah hijau kalau semua pengecekan lulus.
