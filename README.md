@@ -29,6 +29,7 @@ yang ditinggal, tanpa "kira-kira sudah jalan".
 nayo7shitt/
 ├── AGENTS.md                         # kontrak utama untuk agent (dibaca dulu)
 ├── CLAUDE.md                         # penunjuk ke AGENTS.md untuk Claude Code
+├── MUSE.md                           # panduan ngoding minim bug untuk Muse
 └── .claude/
     └── skills/
         └── elite-coding/
@@ -41,7 +42,8 @@ nayo7shitt/
             ├── TOOLS.md              # pilih tool yang tepat, urutannya
             ├── WORKFLOWS.md          # FEATURE, BUGFIX, REFACTOR, REVIEW, dll
             ├── SECURITY.md           # validasi input, secret, crypto, auth
-            └── EVALUATION.md         # gate G1-G7 sebelum menyatakan selesai
+            ├── EVALUATION.md         # gate G1-G7 sebelum menyatakan selesai
+            └── JUDGMENT.md           # niat user, kejujuran, koreksi diri, konflik aturan
 ```
 
 ## Cara kerjanya
@@ -52,6 +54,13 @@ nayo7shitt/
    tidak semua modul dibaca di setiap tugas.
 4. Hasil akhir melewati gate di `EVALUATION.md` sebelum dianggap selesai.
 
+## Untuk Muse
+
+- **Muse Code:** buka di folder repo dan percayai workspace-nya. `AGENTS.md` menyuruh
+  Muse membaca `MUSE.md`. Cek skill terbaca dengan `muse skills list`.
+- **Chat Muse:** upload atau tempel `MUSE.md` di awal obrolan, lalu tulis
+  "Ikuti file ini untuk semua kodingan di chat ini."
+
 ## Alur kerja standar
 
 | Langkah | Isi |
@@ -61,7 +70,7 @@ nayo7shitt/
 | READ | Baca file yang ada lebih dulu, baru spesifikasi |
 | PLAN | 3-7 langkah |
 | BUILD | Satu blok lengkap per file |
-| VERIFY | Trace minimal 3 kasus: sukses, gagal, edge |
+| VERIFY | Jalankan kalau bisa, minimal 3 kasus: sukses, gagal, edge |
 | NOTE | Apa yang dibuat, perintah install, cara menjalankan |
 
 ## Prinsip
@@ -84,13 +93,6 @@ atau phishing terhadap akun orang lain, spam, dan flood.
 
 ## Lisensi
 
-Silakan dipakai dan diubah untuk proyekmu sendiri. Tambahkan lisensi sebelum
-dibagikan secara publik.
-
----
-
-## Lisensi
-
 Proyek ini dirilis di bawah lisensi **MIT**. Lihat file [LICENSE](LICENSE) untuk teksnya lengkap.
 
 Artinya, kamu bebas memakai, menyalin, mengubah, dan membagikan repo ini, termasuk untuk proyek komersial, asalkan notice hak cipta dan teks lisensinya tetap disertakan.
@@ -99,8 +101,11 @@ Artinya, kamu bebas memakai, menyalin, mengubah, dan membagikan repo ini, termas
 
 Setiap push dan pull request menjalankan workflow `validate-skill`. Workflow ini memeriksa:
 
-- `AGENTS.md` dan `SKILL.md` ada di tempatnya.
+- `AGENTS.md`, `SKILL.md`, dan `MUSE.md` ada di tempatnya.
 - Frontmatter `SKILL.md` benar (`name: elite-coding` dan ada `description`).
 - Semua modul yang disebut di `SKILL.md` benar-benar ada, jadi tidak ada referensi yang putus.
+- Tidak ada file Markdown yang kepotong: blok kode harus ditutup dan file tidak boleh berakhir di judul.
+
+Cek yang sama bisa dijalankan lokal dengan `bash scripts/validate.sh`.
 
 Badge di atas berubah hijau kalau semua pengecekan lulus.

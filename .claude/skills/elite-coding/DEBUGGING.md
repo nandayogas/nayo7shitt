@@ -10,7 +10,7 @@ Bug analysis and repair. Scientific method, always.
 2. **ISOLATE** — narrow to one component or line.
 3. **HYPOTHESIS** — "changing X produces Y, because Z".
 4. **TEST** — run the experiment. Wrong → back to 2.
-5. **FIX** — minimal change that kills the symptom.
+5. **FIX** — minimal change that removes the root cause.
 6. **REGRESSION TEST** — test that fails before, passes after.
 7. **DOCUMENT** — 1 line in commit or code comment.
 
@@ -164,10 +164,12 @@ If a hypothesis can't be falsified, it's not a hypothesis. Rewrite.
 ## FIX DISCIPLINE
 
 ### Minimal fix
-- One change that kills the symptom.
+- One change that removes the root cause. If you can only stop the symptom
+  for now, say so and record what is left.
 - Do not refactor while fixing. Refactor after.
 - Do not clean up unrelated code in the same commit.
-- If the fix is > 20 lines, the fix is wrong — find the smaller one.
+- If the fix is > 20 lines, re-check the root cause and look for a smaller
+  one. Some correct fixes are large; be able to say why.
 
 ### Hypothesis before fix
 Never:

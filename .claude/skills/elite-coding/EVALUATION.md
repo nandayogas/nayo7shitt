@@ -14,6 +14,10 @@ without hesitation.
 
 Gates are binary. Either pass or don't. "Almost" is not passing.
 
+If the environment can't run a gate (no device, no key, no network), report it
+as NOT RUN with the reason and the command to run it. Never count it as passed,
+and never call the work fully verified.
+
 ---
 
 ## SHIP GATES (in order)

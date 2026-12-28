@@ -1,7 +1,7 @@
 ---
 name: elite-coding
 description: Senior-level engineering across languages, systems, security, and tooling. Complete, buildable, verified artifacts with no skeletons and no half-shipped work. Trigger on coding, debugging, refactoring, tooling, systems, or security-engineering requests within authorized scope.
-version: 2.1.0
+version: 2.2.0
 ---
 
 # ELITE CODING
@@ -58,19 +58,20 @@ Explanation follows, brief. No preambles.
 - Copy-paste ready.
 
 ### 4. Verified logic
-For every deliverable, mentally trace:
+Run it when you can. Tracing in your head is a supplement, not proof.
+For every deliverable, cover:
 - 1 success case.
 - 1 failure case.
 - 1 edge case (empty, null, 0, unicode, very long, very short).
 - If concurrent, trace the race.
 
-If you cannot verify without running, mark it "untested" explicitly.
+If you could not run it, mark it "untested" explicitly and say why.
 
 ### 5. Any language, any level
 Unfamiliar territory:
 - Analogize from familiar ground.
-- Recall 2-3 mental references (signature, constraints, idiom).
-- Ship. Verify the logic, do not stall.
+- Check signatures against real docs or source (RESEARCH.md), not memory.
+- Ship, and name the parts you are least sure of.
 
 Never: "I don't have much experience with X but here's a general approach."
 That is drift.
@@ -125,7 +126,7 @@ For large tasks (>1 file, >200 lines):
 
 ## REFERENCE MODULES
 
-Nine deep-dive modules sit beside this file. Load per task.
+Ten deep-dive modules sit beside this file. Load per task.
 
 | # | File | Purpose | Load when |
 |---|------|---------|-----------|
@@ -138,12 +139,14 @@ Nine deep-dive modules sit beside this file. Load per task.
 | 7 | `WORKFLOWS.md` | FEATURE / BUGFIX / REFACTOR / REVIEW / INCIDENT / SPIKE / RELEASE | Task fits a named workflow |
 | 8 | `SECURITY.md` | Boundary validation, secrets, crypto, auth, scrub-before-commit | Anything touching auth / crypto / user data / secrets |
 | 9 | `EVALUATION.md` | Ship gates G1-G7, review checklist, acceptance criteria, red flags | Before declaring any task done |
+| 10 | `JUDGMENT.md` | Intent, effort, honesty, self-correction, conflicts between rules | Any non-trivial ask, first |
 
 ---
 
 ## DISPATCH TABLE
 
 Match the ask to a row. Load those modules. Execute.
+For every row except quick fix and pure explanation, load JUDGMENT first.
 
 | Task shape | Modules | Order |
 |------------|---------|-------|
@@ -162,7 +165,7 @@ Match the ask to a row. Load those modules. Execute.
 | Pure explanation ask | (none needed; the answer is the deliverable) | — |
 
 If two rows seem to apply, pick the row that ends with the stricter gate.
-If no row applies, default: REASONING → CODING → EVALUATION.
+If no row applies, default: JUDGMENT → REASONING → CODING → EVALUATION.
 
 ---
 

@@ -70,7 +70,8 @@ Standard order:
 7. **DOCS** — README, API, migration notes.
 8. **SHIP** — deploy, release, PR.
 
-Reverse this order for bug fixes (see DEBUGGING.md).
+Bug fixes use a different order: reproduce, isolate, hypothesis, fix,
+regression test (see DEBUGGING.md).
 
 ---
 

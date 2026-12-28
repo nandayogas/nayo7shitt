@@ -88,7 +88,7 @@ Use stdlib or established libraries. Never DIY.
 ### Allowed
 - Python: `hashlib`, `hmac`, `secrets`, `cryptography.io`
 - Node: `crypto`, `libsodium-wrappers`
-- Rust: `ring`, `rustls`, `sodiumoxide`
+- Rust: `ring`, `rustls`, RustCrypto crates (`aes-gcm`, `argon2`)
 - Go: `crypto/*` stdlib
 
 ### Algorithms
@@ -99,7 +99,8 @@ Use stdlib or established libraries. Never DIY.
 - **Hashing**: SHA-256, SHA-3, BLAKE2. Never MD5, SHA-1 for security.
   For passwords: Argon2id, bcrypt (cost ≥ 12), scrypt.
 - **MAC**: HMAC-SHA256. Never `hash(secret + msg)`.
-- **KDF**: HKDF-SHA256, PBKDF2 ≥ 100k iterations, Argon2id.
+- **KDF**: HKDF-SHA256 for high-entropy keys only, never passwords.
+  From passwords: Argon2id, or PBKDF2-HMAC-SHA256 ≥ 600k iterations (OWASP).
 
 ### Rules
 - Constant-time comparison: `hmac.compare_digest`, `crypto.timingSafeEqual`.

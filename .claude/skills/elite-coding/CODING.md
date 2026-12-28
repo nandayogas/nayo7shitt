@@ -142,7 +142,8 @@ validated. Double validation hides bugs.
   - WARN: recoverable anomaly (retry triggered).
   - ERROR: failure needing attention.
 - Never log: secrets, tokens, passwords, PII.
-- Redact: `token=***`, `password=***`.
+- Log presence, not value: `token_present=yes`. No masked values either
+  (see SECURITY.md).
 - Every log line has a `request_id` or correlation ID if applicable.
 
 ---
@@ -215,7 +216,8 @@ Before shipping:
 - `type` over `interface` unless extending (interfaces are open).
 - Prefer `unknown` over `any`. Cast only after a check.
 - `.js` extension in imports if ESM.
-- No default exports. Named exports only.
+- Prefer named exports. Exception: files where the framework requires a
+  default export (Next.js `page.tsx` / `layout.tsx`, many tool configs).
 
 ### Rust
 - `?` for propagation. `thiserror` for lib errors, `anyhow` for apps.

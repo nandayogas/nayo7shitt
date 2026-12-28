@@ -10,26 +10,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cek AGENTS.md, frontmatter, dan referensi skill
-        run: |
-          set -euo pipefail
-          SKILL_DIR=.claude/skills/elite-coding
-          SKILL="$SKILL_DIR/SKILL.md"
-
-          test -f AGENTS.md || { echo "AGENTS.md tidak ditemukan"; exit 1; }
-          test -f "$SKILL" || { echo "SKILL.md tidak ditemukan"; exit 1; }
-
-          head -n 1 "$SKILL" | grep -qx -- '---' || { echo "frontmatter harus dimulai dengan ---"; exit 1; }
-          grep -qx 'name: elite-coding' "$SKILL" || { echo "name harus elite-coding"; exit 1; }
-          grep -q '^description: ' "$SKILL" || { echo "description tidak ada"; exit 1; }
-
-          missing=0
-          for f in $(grep -oE '`[A-Z]+\.md`' "$SKILL" | tr -d '`' | sort -u); do
-            if [ ! -f "$SKILL_DIR/$f" ]; then
-              echo "referensi putus: $f"
-              missing=1
-            fi
-          done
-          [ "$missing" -eq 0 ] || exit 1
-
-          echo "Semua pengecekan lulus"
+      - name: Cek struktur skill dan file kepotong
+        run: bash scripts/validate.sh

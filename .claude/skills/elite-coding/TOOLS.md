@@ -136,3 +136,25 @@ pytest tests/test_foo.py::test_bar
 
 # just failed tests from last run
 pytest --lf
+```
+
+### Order
+1. Narrowest check first: the one test that covers the change.
+2. Then the file or module, then the full suite before reporting done.
+3. Read the exit code and the output. A command that ran is not a command
+   that passed.
+
+### When a tool fails
+- Read the error before retrying. Same command, same input, same failure.
+- Two failures with the same approach → change the approach.
+- Still blocked → report the real error and what you tried. Never fill the
+  gap with invented output.
+
+---
+
+## CHAINING
+
+- Independent calls → run them in parallel.
+- Dependent calls → run in sequence; never guess the first result.
+- Destructive calls (delete, overwrite, deploy, migrate) → check the target
+  first, use a dry run if there is one, and get approval if it can't be undone.
